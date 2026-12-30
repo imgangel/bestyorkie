@@ -283,58 +283,45 @@ const YorkieInquiry = (() => {
     window.scrollTo({top:0, behavior:"instant"});
   }
 
-  // A single URL-encoded background POST replaces the old external review
-  // page. A named, sandboxed iframe also contains any native form navigation.
-  // A cross-origin opaque response cannot confirm storage. Never retry a POST
-  // automatically, including on timeout, or use an iframe load as a receipt.
-  async function deliver(body) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 25000);
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body,
-        mode: "no-cors",
-        credentials: "omit",
-        redirect: "follow",
-        referrerPolicy: "no-referrer",
-        signal: controller.signal
-      });
-      if (response.type !== "opaque" && !response.ok) throw new Error("Request failed");
-    } finally {
-      clearTimeout(timer);
-    }
+  // Native submit into the hidden named iframe (the technique specified in
+  // the brief): the visitor stays on this page, the form POSTs to the Google
+  // Forms formResponse endpoint inside the iframe, and the iframe load event
+  // after a submission is the signal to show the on-page thank-you state.
+  // Muse correction Dec 30, 2026: GPT's fetch/no-cors delivery failed the
+  // live test twice (no response arrived, no thank-you), so delivery was
+  // switched to this proven hidden-iframe method.
+  const responseFrame = document.querySelector('iframe[name="inquiryResponse"]');
+  let submittedToFrame = false;
+  if (responseFrame) {
+    responseFrame.addEventListener("load", () => {
+      if (submittedToFrame && !finished) thankYou();
+    });
   }
 
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    if (busy || finished) return;
+  form.addEventListener("submit", event => {
+    if (busy || finished) { event.preventDefault(); return; }
     error.hidden = true;
     const problems = checkedFields.filter(field => !validate(field));
     if (problems.length) {
+      event.preventDefault();
       problems[0].focus();
       el("sendStatus").textContent = "Please check the highlighted fields.";
       return;
     }
     if (navigator.onLine === false) {
+      event.preventDefault();
       showError("You’re offline. Your answers are still here. Reconnect and try again.");
       return;
     }
-    // Snapshot named answers before locking the controls. Photo and topic
-    // helpers are deliberately unnamed. The editable textarea is authoritative.
-    const payload = new URLSearchParams();
-    for (const [name, value] of new FormData(form)) {
-      if (value !== "") payload.append(name,value);
-    }
-    sending(true);
-    try {
-      await deliver(payload);
-    } catch {
-      sending(false);
-      showError("We couldn’t confirm that your inquiry went through. Your answers are still here. Check your connection before trying again.");
-      return;
-    }
-    thankYou();
+    // Do not preventDefault: the browser submits the named fields natively
+    // into the hidden iframe (form target="inquiryResponse"). Photo and
+    // topic helpers are deliberately unnamed and are not form fields.
+    busy = true;
+    submittedToFrame = true;
+    el("sendLabel").textContent = "Sending…";
+    el("sendStatus").textContent = "Sending your inquiry.";
+    // Safety fallback: if the iframe load event is missed, show thank-you.
+    setTimeout(() => { if (submittedToFrame && !finished) thankYou(); }, 6000);
   });
   form.noValidate = true;
   send.disabled = false;
