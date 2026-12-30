@@ -296,7 +296,7 @@ const YorkieInquiry = (() => {
         body,
         mode: "no-cors",
         credentials: "omit",
-        redirect: "error",
+        redirect: "follow",
         referrerPolicy: "no-referrer",
         signal: controller.signal
       });
