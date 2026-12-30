@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Ask about Coco Bear’s boys | Best Yorkie</title>
-  <meta name="description" content="Review your puppy’s markings and photo number before you contact Got Your Pupz in Melbourne, Florida.">
+  <title>Puppy inquiry | Best Yorkie</title>
+  <meta name="description" content="Ask Got Your Pupz in Melbourne, Florida about a Yorkie puppy, pickup or a live video visit.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#fffcf8">
+  <meta name="theme-color" content="#FFFCF8">
   <link rel="icon" type="image/webp" href="assets/yorkie-mark.webp">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="assets/fonts/cormorant.woff">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="assets/fonts/cormorant-italic.woff">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="assets/fonts/dm.woff">
   <link rel="stylesheet" href="style.css">
   <script defer src="litter.js"></script>
   <script defer src="puppies.js"></script>
@@ -18,50 +21,160 @@
   <a class="skip" href="#inquire">Skip to inquiry</a>
   <header class="header">
     <div class="review-head">
-      <a class="wordmark" href="index.html" aria-label="Best Yorkie home"><img width="54" height="54" src="assets/yorkie-mark.webp" alt=""><span>Best Yorkie</span></a>
-      <a class="review-back" href="index.html#puppies">← All puppies</a>
+      <a class="wordmark" href="index.html" aria-label="Best Yorkie home">
+        <img width="54" height="54" src="assets/yorkie-mark.webp" alt="">
+        <span>Best Yorkie</span>
+      </a>
+      <a class="review-back" href="index.html#puppies">All puppies</a>
     </div>
   </header>
   <main id="inquire" class="review-main">
-    <figure class="review-figure">
-      <div class="review-frame"><img class="pup-picture" id="inquiryPhoto" src="assets/litter/coco-01-bed-pair.webp" alt="Coco Bear’s boys together on a soft gray blanket"></div>
-      <figcaption><span id="inquiryCaption">Coco Bear’s litter</span><small>Photographed December 20, 2026</small></figcaption>
-    </figure>
+    <aside class="review-album" aria-label="Puppy photos">
+      <div class="album-inner">
+        <figure class="review-figure">
+          <div class="review-mount">
+            <div class="review-frame">
+              <img id="inquiryPhoto" class="pup-picture" width="1536" height="2048" src="assets/litter/coco-01-bed-pair.webp" alt="Two brothers on a gray blanket" fetchpriority="high">
+              <div id="inquiryMonogram" hidden>
+                <img width="104" height="104" src="assets/yorkie-mark.webp" alt="">
+                <span>Best Yorkie</span>
+                <small>Melbourne, Florida</small>
+              </div>
+            </div>
+            <span class="portrait-seal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor">
+                <ellipse cx="5" cy="9.2" rx="2.35" ry="3.4" transform="rotate(-23 5 9.2)"/>
+                <ellipse cx="9.5" cy="5.4" rx="2.3" ry="3.5" transform="rotate(-8 9.5 5.4)"/>
+                <ellipse cx="15.4" cy="5.7" rx="2.25" ry="3.4" transform="rotate(11 15.4 5.7)"/>
+                <ellipse cx="19.7" cy="10.2" rx="2.3" ry="3.25" transform="rotate(23 19.7 10.2)"/>
+                <path d="M5 17.4c.4-2.1 2.5-2.6 3.7-5.1 1.3-2.7 5-2.7 6.6.1 1.4 2.5 4.1 3.5 4 5.9-.1 2.9-2.6 3.9-5.5 2.8-1.4-.5-2.5-.6-4.3 0-3 1-5.2-.8-4.5-3.7"/>
+              </svg>
+            </span>
+          </div>
+          <figcaption aria-live="polite" aria-atomic="true">
+            <span id="inquiryCaption">Coco Bear’s boys</span>
+            <small id="photoDate">Photographed December 20, 2026</small>
+          </figcaption>
+        </figure>
+        <div id="quickPhotos" role="group" aria-label="Choose a portrait"></div>
+      </div>
+    </aside>
+
     <section class="review-copy" aria-labelledby="reviewTitle">
-      <p class="eyebrow"><span class="dash"></span>Melbourne, Florida</p>
-      <h1 id="reviewTitle">Your <em>inquiry</em></h1>
-      <p>Check the photo and markings. On the next page, you can add your contact details and send your question to Got Your Pupz.</p>
-      <form id="inquiryForm" action="https://docs.google.com/forms/d/e/1FAIpQLSdONR0IQ-ZVT_w5LhQxYct9iccOlg1IDfrENoiWnkydx2lY4g/viewform" method="get">
-        <input type="hidden" name="usp" value="pp_url">
-        <div class="review-picks">
-          <div>
-            <label for="fPuppy">Litter</label>
-            <select id="fPuppy" name="entry.1563594238" required>
-              <option selected value="Coco's Boys (ready Dec 19)">Coco's Boys (ready Dec 19)</option>
-            </select>
+      <div id="composePanel">
+        <p class="eyebrow"><span class="dash"></span>Melbourne, Florida</p>
+        <h1 id="reviewTitle">Puppy <em>inquiry</em><svg class="inkheart" aria-hidden="true" viewBox="0 0 78 70"><path d="M29.7 63C28.4 52.1.1 26.9 6.2 11.6 12.1-3.5 29.5 12.9 32 33.2 40.3 14.9 69-3.8 71.6 13.2 74.3 30.8 45.6 43.8 26 66.1M32.4 57.1C46.4 43.3 70.7 26.6 69.5 12.6"/></svg></h1>
+        <p class="review-intro">Tell us which puppy caught your eye. Our family will be in touch.</p>
+
+        <form id="inquiryForm" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSdONR0IQ-ZVT_w5LhQxYct9iccOlg1IDfrENoiWnkydx2lY4g/formResponse" target="inquiryResponse" accept-charset="UTF-8">
+          <div class="review-pair">
+            <div class="review-field">
+              <label for="fName">Your name<span class="req" aria-hidden="true">*</span></label>
+              <input id="fName" type="text" name="entry.1177444944" autocomplete="name" placeholder="First and last name" required aria-describedby="fNameError">
+              <p class="field-error" id="fNameError" hidden></p>
+            </div>
+            <div class="review-field">
+              <label for="fPhone">Phone number<span class="req" aria-hidden="true">*</span></label>
+              <input id="fPhone" type="tel" name="entry.1860732483" autocomplete="tel" inputmode="tel" placeholder="(000) 000-0000" required aria-describedby="fPhoneError">
+              <p class="field-error" id="fPhoneError" hidden></p>
+            </div>
           </div>
-          <div>
-            <label for="photoChoice">Photo reference</label>
-            <div class="select-wrap"><select id="photoChoice"><option value="">All four boys</option></select></div>
+          <div class="review-field">
+            <div class="review-label"><label for="fEmail">Email</label><span class="optional">Optional</span></div>
+            <input id="fEmail" type="email" name="entry.577156243" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="fEmailError">
+            <p class="field-error" id="fEmailError" hidden></p>
           </div>
-        </div>
-        <label for="topic">I’d like to ask about</label>
-        <div class="select-wrap"><select id="topic">
-          <option value="availability">Availability and pricing</option>
-          <option value="visit">A live video visit</option>
-          <option value="question">Another question</option>
-        </select></div>
-        <div class="review-note">
-          <div><label for="fMsg">Message preview</label><button type="button" id="copyNote">Copy message</button></div>
-          <textarea name="entry.538965938" id="fMsg" rows="4" readonly></textarea>
-          <span id="copyStatus" role="status"></span>
-        </div>
-        <button disabled class="button" type="submit">Continue to Florida Yorkies <span aria-hidden="true">→</span></button>
-        <p class="review-help">You’ll review your message in Google Forms before you submit it.</p>
-        <noscript><p>Turn on JavaScript to match your photo automatically, or <a class="inline-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdONR0IQ-ZVT_w5LhQxYct9iccOlg1IDfrENoiWnkydx2lY4g/viewform?usp=pp_url&amp;entry.1563594238=Coco%27s+Boys+%28ready+Dec+19%29">open the litter inquiry</a> and include your photo number.</p></noscript>
-      </form>
+          <div class="review-field">
+            <label for="fPuppy">Which puppy are you interested in?<span class="req" aria-hidden="true">*</span></label>
+            <div class="select-wrap">
+              <select id="fPuppy" name="entry.1563594238" required aria-describedby="fPuppyError">
+                <option value="The Tiny Toy Boy — $1,500">The Tiny Toy Boy — $1,500</option>
+                <option selected value="Coco's Boys (ready Dec 19)">Coco's Boys (ready Dec 19)</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </div>
+            <p class="field-error" id="fPuppyError" hidden></p>
+          </div>
+          <div class="review-pair review-location">
+            <div class="review-field">
+              <label for="fCity">City — where are you located?<span class="req" aria-hidden="true">*</span></label>
+              <input id="fCity" name="entry.1896799823" type="text" autocomplete="address-level2" placeholder="City, state" required aria-describedby="fCityError">
+              <p class="field-error" id="fCityError" hidden></p>
+            </div>
+            <div class="review-field">
+              <div class="review-label">
+                <label for="fBudget">Your budget</label>
+                <span class="optional" id="budgetHint">Optional</span>
+                <button type="button" class="review-text" id="clearBudget" aria-label="Clear budget" hidden>Clear</button>
+              </div>
+              <div class="select-wrap">
+                <select id="fBudget" name="entry.29482" autocomplete="off" aria-describedby="budgetHint">
+                  <option value="Under $1,000">Under $1,000</option>
+                  <option value="$1,000–$1,500">$1,000–$1,500</option>
+                  <option value="$1,500–$2,000">$1,500–$2,000</option>
+                  <option value="$2,000+">$2,000+</option>
+                </select>
+                <span class="budget-empty" id="budgetEmpty" aria-hidden="true">Choose a range</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-pair review-helpers" id="helpers">
+            <div id="photoField" class="review-field">
+              <label for="photoChoice">Photo reference</label>
+              <div class="select-wrap">
+                <select id="photoChoice"><option value="">All four boys</option></select>
+              </div>
+            </div>
+            <div class="review-field">
+              <label for="topic">I'd like to ask about</label>
+              <div class="select-wrap">
+                <select id="topic">
+                  <option value="availability">Availability and pricing</option>
+                  <option value="visit">A live video visit</option>
+                  <option value="question">Another question</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-field">
+            <div class="review-label">
+              <label for="fMsg">Anything else we should know?</label><span class="optional">Optional</span>
+            </div>
+            <textarea id="fMsg" name="entry.538965938" rows="4" placeholder="Write a note for our family"></textarea>
+            <div class="review-note-tools">
+              <span id="messageHint" role="status"></span>
+              <button type="button" class="review-text" id="useSuggestion" hidden>Use suggested message</button>
+              <button type="button" class="review-text" id="copyNote">Copy message</button>
+            </div>
+          </div>
+          <div class="review-field">
+            <div class="review-label" id="replyLabel">Consent to text and email replies<span class="req" aria-hidden="true">*</span></div>
+            <label class="reply-check" for="fConsent">
+              <input id="fConsent" type="checkbox" name="entry.62051550" value="Yes — text and email me about my inquiry" aria-labelledby="replyLabel" aria-describedby="replyText fConsentError" required>
+              <span id="replyText">Yes — text and email me about my inquiry</span>
+            </label>
+            <p class="field-error" id="fConsentError" hidden></p>
+          </div>
+          <p id="formError" role="alert" tabindex="-1" hidden></p>
+          <button id="sendInquiry" class="button" type="submit" disabled>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="1.75" y="4.5" width="20.5" height="15" rx="2.8"/><path d="M3 6.2 12 13l9-6.8"/></svg>
+            <span id="sendLabel">Send inquiry</span>
+          </button>
+          <span class="sr" id="sendStatus" role="status"></span>
+          <noscript><p>Please turn on JavaScript to send your inquiry here.</p></noscript>
+        </form>
+      </div>
+      <div id="thanksPanel" tabindex="-1" hidden>
+        <p class="eyebrow"><span class="dash"></span>Got Your Pupz</p>
+        <h1 id="thanksTitle">Thank <em>you.</em></h1>
+        <p class="review-intro">We look forward to helping you find your Yorkie. Our family will reply using the contact details you shared.</p>
+        <a class="button" href="index.html#puppies">Meet the puppies</a>
+      </div>
     </section>
   </main>
-  <footer class="review-foot">Best Yorkie by Got Your Pupz &nbsp; · &nbsp; Breeding Yorkies since 2007</footer>
+  <footer class="review-foot">Best Yorkie by Got Your Pupz <span aria-hidden="true">·</span> Breeding Yorkies since 2007</footer>
+  <iframe name="inquiryResponse" title="Inquiry response" hidden aria-hidden="true" tabindex="-1" sandbox referrerpolicy="no-referrer"></iframe>
 </body>
 </html>
